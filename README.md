@@ -15,7 +15,7 @@ Transform business data into structured, validated, queryable knowledge that AI 
 [![Pydantic](https://img.shields.io/badge/Validation-Pydantic-E92063?style=for-the-badge)](https://docs.pydantic.dev/)
 [![MCP](https://img.shields.io/badge/Protocol-MCP-8A2BE2?style=for-the-badge)](https://modelcontextprotocol.io/)
 
-[![Tests](https://img.shields.io/badge/Tests-52_Passing-success?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer)
+[![Tests](https://img.shields.io/badge/Tests-76_Passing-success?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/Chaman4211/business-ontology-layer?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer/stargazers)
 [![GitHub Issues](https://img.shields.io/github/issues/Chaman4211/business-ontology-layer?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer/issues)
@@ -41,7 +41,7 @@ It brings together:
 - **Ontology definitions** — Describe business entities, properties, and relationships.
 - **Schema validation** — Validate business structures and data using Pydantic.
 - **Knowledge graphs** — Represent business entities and relationships using NetworkX.
-- **Data loading** — Load ontology definitions and business instances from YAML.
+- **Data adapters** — Load business data from YAML, JSON, CSV, and PostgreSQL.
 - **Semantic querying** — Search entities, discover paths, traverse relationships, and build business context.
 - **MCP integration** — Expose structured business knowledge to AI agents through read-only MCP tools.
 
@@ -107,11 +107,22 @@ Capabilities include:
 - Discover connected neighbors
 - Preserve ontology metadata
 
-### 4. Generic Business Data Loader
+### 4. Multiple Business Data Adapters
 
-Load ontology definitions and business data from YAML files.
+Load business data from different sources through a common adapter interface.
 
-The loader is not tied to the e-commerce example. It accepts different valid ontology and data definitions.
+Supported adapters:
+
+| Adapter | Data source | Description |
+|---|---|---|
+| `YamlAdapter` | YAML | Load structured business data from YAML files |
+| `JsonAdapter` | JSON | Load structured business data from JSON files |
+| `CsvAdapter` | CSV | Convert CSV records into business instances |
+| `PostgresAdapter` | PostgreSQL | Load instances and relationships from SQL query results |
+
+All adapters normalize their output into a common `BusinessData` structure.
+
+The graph loader can then validate and populate a business graph independently of the original data source.
 
 ### 5. Semantic Query Engine
 
@@ -132,7 +143,7 @@ An MCP-compatible AI application can discover and invoke tools to retrieve ontol
 
 ### 7. Modular Architecture
 
-The project separates ontology definitions, graph operations, semantic queries, data loading, MCP integration, and extension points into independent packages.
+The project separates ontology definitions, graph operations, semantic queries, data adapters, MCP integration, and API extension points into independent packages.
 
 This makes the framework easier to extend without coupling the core implementation to one business domain.
 
@@ -144,20 +155,22 @@ This makes the framework easier to extend without coupling the core implementati
 
 ```mermaid
 flowchart TB
-    A["Business Data<br/>YAML / Structured Records"]
+    A["Business Data<br/>YAML / JSON / CSV / PostgreSQL"]
     B["Ontology Definitions<br/>Entities · Properties · Relationships"]
     C["Ontology Loader<br/>Pydantic Validation"]
-    D["Business Graph<br/>NetworkX MultiDiGraph"]
-    E["Semantic Query Engine"]
-    F["MCP Server<br/>FastMCP"]
-    G["AI Agents and MCP Clients"]
+    D["Business Data Adapters<br/>Common Adapter Interface"]
+    E["Business Graph<br/>NetworkX MultiDiGraph"]
+    F["Semantic Query Engine"]
+    G["MCP Server<br/>FastMCP"]
+    H["AI Agents and MCP Clients"]
 
     A --> D
     B --> C
-    C --> D
+    C --> E
     D --> E
     E --> F
     F --> G
+    G --> H
 ```
 
 </div>
@@ -167,11 +180,11 @@ flowchart TB
 | Component | Responsibility |
 |---|---|
 | Ontology | Defines business entities, properties, and relationships |
-| Loader | Reads and validates YAML definitions and data |
+| Loader | Reads and validates ontology definitions and business data |
 | Graph | Stores business instances and connections |
 | Semantic | Provides search, traversal, path discovery, and context |
+| Adapters | Load and normalize data from YAML, JSON, CSV, and PostgreSQL |
 | MCP | Exposes semantic operations as MCP tools |
-| Adapters | Reserved extension point for external data integrations |
 | API | Reserved extension point for HTTP API integration |
 
 ### Technology Stack
@@ -183,6 +196,7 @@ flowchart TB
 | PyYAML | YAML parsing |
 | NetworkX | Business knowledge graph |
 | MCP SDK | AI-agent tool integration |
+| psycopg 3 | Optional PostgreSQL connectivity |
 | FastAPI | Optional API extension |
 | Pytest | Automated testing |
 | Ruff | Linting and formatting |
@@ -217,13 +231,18 @@ business-ontology-layer/
 │       │   ├── __init__.py
 │       │   └── query.py
 │       │
+│       ├── adapters/
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── yaml_adapter.py
+│       │   ├── json_adapter.py
+│       │   ├── csv_adapter.py
+│       │   └── postgres_adapter.py
+│       │
 │       ├── mcp/
 │       │   ├── __init__.py
 │       │   ├── server.py
 │       │   └── cli.py
-│       │
-│       ├── adapters/
-│       │   └── __init__.py
 │       │
 │       └── api/
 │           └── __init__.py
@@ -232,9 +251,14 @@ business-ontology-layer/
 │   ├── test_ontology.py
 │   ├── test_graph.py
 │   ├── test_graph_loader.py
+│   ├── test_graph_loader.py
 │   ├── test_semantic.py
 │   ├── test_mcp.py
-│   └── test_cli.py
+│   ├── test_cli.py
+│   ├── test_adapters.py
+│   ├── test_file_adapters.py
+│   ├── test_postgres_adapter.py
+│   └── test_adapter_integration.py
 │
 ├── .gitignore
 ├── LICENSE
@@ -298,10 +322,16 @@ Install optional API dependencies:
 python -m pip install -e ".[api]"
 ```
 
-Install both optional groups:
+Install optional PostgreSQL dependencies:
 
 ```bash
-python -m pip install -e ".[dev,api]"
+python -m pip install -e ".[postgres]"
+```
+
+Install all optional development, API, and PostgreSQL dependencies:
+
+```bash
+python -m pip install -e ".[dev,api,postgres]"
 ```
 
 ---
@@ -380,6 +410,230 @@ These examples use the included e-commerce data. Replace the ontology and instan
 
 ---
 
+## Business Data Adapters
+
+Business Ontology Layer uses a common adapter interface to support different data sources.
+
+Each adapter loads records and normalizes them into the same structure:
+
+```python
+{
+    "instances": [
+        {
+            "entity_type": "Customer",
+            "properties": {
+                "id": "C001",
+                "name": "Alice"
+            }
+        }
+    ],
+    "relationships": [
+        {
+            "source": "Customer:C001",
+            "relation": "places",
+            "target": "Order:O001"
+        }
+    ]
+}
+```
+
+The graph loader validates the normalized records against the selected ontology before adding them to the business graph.
+
+### Common adapter workflow
+
+```mermaid
+flowchart TD
+    A["Business Data Source"]
+    B["Data Adapter"]
+    C["Normalized BusinessData"]
+    D["Ontology Validation"]
+    E["Business Graph"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+### 1. YAML Adapter
+
+Use `YamlAdapter` to load structured business data from a YAML file.
+
+```python
+from business_ontology.adapters import YamlAdapter
+from business_ontology.graph import load_business_graph_from_adapter
+
+adapter = YamlAdapter("examples/ecommerce/instances.yaml")
+
+graph = load_business_graph_from_adapter(
+    "examples/ecommerce/ontology.yaml",
+    adapter,
+)
+```
+
+### 2. JSON Adapter
+
+Use `JsonAdapter` to load business data from a JSON file following the normalized data structure.
+
+```python
+from business_ontology.adapters import JsonAdapter
+from business_ontology.graph import load_business_graph_from_adapter
+
+adapter = JsonAdapter("data/business_data.json")
+
+graph = load_business_graph_from_adapter(
+    "examples/ecommerce/ontology.yaml",
+    adapter,
+)
+```
+
+Example JSON structure:
+
+```json
+{
+  "instances": [
+    {
+      "entity_type": "Customer",
+      "properties": {
+        "id": "C001",
+        "name": "Alice",
+        "email": "alice@example.com"
+      }
+    }
+  ],
+  "relationships": []
+}
+```
+
+### 3. CSV Adapter
+
+Use `CsvAdapter` to convert CSV rows into business instances.
+
+The adapter supports:
+
+- Configurable entity types
+- Mapping CSV columns to ontology properties
+- Property type conversion
+- Optional relationship CSV files
+- Custom relationship column mappings
+
+Example:
+
+```python
+from business_ontology.adapters import CsvAdapter
+from business_ontology.graph import load_business_graph_from_adapter
+
+adapter = CsvAdapter(
+    source_path="data/customers.csv",
+    entity_type="Customer",
+    property_mapping={
+        "id": "customer_id",
+        "name": "customer_name",
+        "email": "email_address",
+    },
+    property_types={
+        "id": "string",
+        "name": "string",
+        "email": "string",
+    },
+)
+
+graph = load_business_graph_from_adapter(
+    "examples/ecommerce/ontology.yaml",
+    adapter,
+)
+```
+
+Example CSV:
+
+```csv
+customer_id,customer_name,email_address
+C001,Alice,alice@example.com
+C002,Bob,bob@example.com
+```
+
+The CSV adapter converts the configured columns into the corresponding ontology properties.
+
+### 4. PostgreSQL Adapter
+
+Use `PostgresAdapter` to load business instances and relationships from PostgreSQL query results.
+
+Install the optional PostgreSQL dependency:
+
+```bash
+python -m pip install -e ".[postgres]"
+```
+
+The adapter expects:
+
+**Entity query results**
+
+- `entity_type`
+- `properties`
+
+The `properties` column can contain a JSON object or a JSON string.
+
+**Relationship query results**
+
+- `source`
+- `relation`
+- `target`
+
+Example PostgreSQL usage:
+
+```python
+import os
+
+from business_ontology.adapters import PostgresAdapter
+from business_ontology.graph import load_business_graph_from_adapter
+
+adapter = PostgresAdapter(
+    instances_query="""
+        SELECT
+            'Customer' AS entity_type,
+            jsonb_build_object(
+                'id', id,
+                'name', name,
+                'email', email
+            ) AS properties
+        FROM customers
+    """,
+    relationships_query="""
+        SELECT
+            'Customer:' || customer_id::text AS source,
+            'places' AS relation,
+            'Order:' || id::text AS target
+        FROM orders
+    """,
+    conninfo=os.environ["DATABASE_URL"],
+)
+
+graph = load_business_graph_from_adapter(
+    "examples/ecommerce/ontology.yaml",
+    adapter,
+)
+```
+
+Set the database connection string through an environment variable instead of hardcoding credentials:
+
+```bash
+export DATABASE_URL="postgresql://username:password@localhost:5432/database_name"
+```
+
+The SQL queries must return data compatible with the selected ontology. Entity identifiers and relationship endpoints must use the graph's expected identifier format, such as `Customer:C001` and `Order:O001`.
+
+**Database safety:** Use a read-only database account and trusted SQL queries. The adapter executes the configured SQL statements; it does not provide a SQL query builder or parameterized query interface.
+
+The PostgreSQL adapter is covered by automated tests using mocked database connections. A live PostgreSQL server integration has not yet been verified.
+
+### Use another adapter
+
+All adapters implement the same `BusinessDataAdapter` interface.
+
+You can implement a custom adapter for another source, such as an external API or a different database, by implementing its `load()` method and returning normalized `BusinessData`.
+
+---
+
 ## Model Context Protocol Integration
 
 The MCP server exposes the semantic query engine through read-only tools.
@@ -455,10 +709,11 @@ To introduce a new domain:
 1. Define your business entities.
 2. Specify properties and their data types.
 3. Define relationships between entities.
-4. Prepare business instances in the supported YAML data structure.
-5. Load the ontology and business graph.
-6. Use the semantic query engine.
-7. Expose the graph through the MCP server.
+4. Prepare an ontology YAML file.
+5. Select a data adapter for your business data source.
+6. Load the ontology and business graph.
+7. Use the semantic query engine.
+8. Expose the graph through the MCP server.
 
 Possible application domains include:
 
@@ -510,15 +765,17 @@ ruff format .
 
 ### Current verification
 
-The initial published implementation has passed:
+The current implementation has passed:
 
 | Verification | Result |
 |---|---|
-| Automated tests | 52 passed |
+| Automated tests | 76 passed |
 | Ruff linting | Passed |
 | Ruff formatting | Passed |
 | Git whitespace check | Passed |
 | MCP stdio integration | Passed |
+| Adapter integration tests | Passed |
+| PostgreSQL adapter tests | Passed with mocked connections |
 
 ---
 
@@ -532,7 +789,13 @@ The initial published implementation has passed:
 - [x] NetworkX business knowledge graph
 - [x] Business instance validation
 - [x] Relationship validation and cardinality
-- [x] Generic YAML business data loader
+- [x] Generic business data adapter interface
+- [x] YAML data adapter
+- [x] JSON data adapter
+- [x] CSV data adapter
+- [x] PostgreSQL data adapter
+- [x] Adapter data normalization
+- [x] Generic graph loading from adapters
 - [x] Semantic instance search
 - [x] Graph path discovery
 - [x] Graph traversal
@@ -546,15 +809,14 @@ The initial published implementation has passed:
 
 ### Planned
 
-- [ ] Common business data adapter interface
-- [ ] YAML and JSON adapter implementations
-- [ ] Relational database adapter
+- [ ] Live PostgreSQL integration testing
 - [ ] External API data integration
-- [ ] Ontology-to-source field mapping
+- [ ] Ontology-to-source field mapping improvements
 - [ ] Expanded API integration
 - [ ] More example business domains
 - [ ] Advanced semantic query capabilities
-- [ ] Improved documentation and integration guides
+- [ ] Additional database adapters
+- [ ] Production integration guides
 
 ---
 
@@ -579,6 +841,10 @@ Business concepts and relationships should be accessible through a consistent se
 **AI-agent interoperability**
 
 Business context should be exposed through standard interfaces such as MCP.
+
+**Source independence**
+
+Business data should be loadable from different sources through a common adapter contract.
 
 ---
 

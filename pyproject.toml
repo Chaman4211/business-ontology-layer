@@ -27,6 +27,9 @@ dependencies = [
 business-ontology-mcp = "business_ontology.mcp.cli:main"
 
 [project.optional-dependencies]
+postgres = [
+    "psycopg[binary]>=3.2,<4",
+]
 api = [
     "fastapi>=0.110,<1",
     "uvicorn[standard]>=0.29,<1",
