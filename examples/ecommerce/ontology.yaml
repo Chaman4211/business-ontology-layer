@@ -1,0 +1,95 @@
+name: ecommerce
+description: >
+  A demonstration ontology describing customers,
+  orders, products, and payments in an e-commerce business.
+version: "1.0.0"
+
+entities:
+  Customer:
+    description: A person who purchases products.
+    properties:
+      id:
+        type: string
+        description: Unique customer identifier.
+        required: true
+      name:
+        type: string
+        description: Customer's full name.
+      email:
+        type: string
+        description: Customer's email address.
+        required: true
+
+  Order:
+    description: A purchase transaction created by a customer.
+    properties:
+      id:
+        type: string
+        description: Unique order identifier.
+        required: true
+      total_amount:
+        type: number
+        description: Total monetary value of the order.
+      status:
+        type: string
+        description: Current order status.
+        enum:
+          - pending
+          - confirmed
+          - shipped
+          - delivered
+          - cancelled
+
+  Product:
+    description: A product available for purchase.
+    properties:
+      id:
+        type: string
+        description: Unique product identifier.
+        required: true
+      name:
+        type: string
+        description: Product name.
+      price:
+        type: number
+        description: Product selling price.
+
+  Payment:
+    description: A financial transaction associated with an order.
+    properties:
+      id:
+        type: string
+        description: Unique payment identifier.
+        required: true
+      amount:
+        type: number
+        description: Amount paid.
+      method:
+        type: string
+        description: Payment method.
+        enum:
+          - cash
+          - card
+          - bank_transfer
+      status:
+        type: string
+        description: Payment processing status.
+
+relationships:
+  - source: Customer
+    relation: places
+    target: Order
+    description: A customer places an order.
+    cardinality: one-to-many
+
+  - source: Order
+    relation: contains
+    target: Product
+    description: An order contains products.
+    cardinality: many-to-many
+
+  - source: Order
+    relation: has_payment
+    target: Payment
+    description: An order can have associated payments.
+    cardinality: one-to-many

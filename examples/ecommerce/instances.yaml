@@ -1,0 +1,38 @@
+instances:
+  - entity_type: Customer
+    properties:
+      id: C001
+      name: Alice Smith
+      email: alice@example.com
+
+  - entity_type: Order
+    properties:
+      id: O001
+      total_amount: 150.0
+      status: confirmed
+
+  - entity_type: Product
+    properties:
+      id: P001
+      name: Laptop
+      price: 150.0
+
+  - entity_type: Payment
+    properties:
+      id: PAY001
+      amount: 150.0
+      method: card
+      status: completed
+
+relationships:
+  - source: Customer:C001
+    relation: places
+    target: Order:O001
+
+  - source: Order:O001
+    relation: contains
+    target: Product:P001
+
+  - source: Order:O001
+    relation: has_payment
+    target: Payment:PAY001
