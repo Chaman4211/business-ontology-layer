@@ -1,148 +1,191 @@
+ <div align="center">
+
 # Business Ontology Layer
 
-\<p align="center">   \<strong>Give AI Agents a Semantic Understanding of Business.\</strong> \</p>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=25&duration=2800&pause=1000&color=2F81F7&center=true&vCenter=true&width=850&lines=Give+AI+Agents+a+Semantic+Understanding;Transform+Business+Data+into+Knowledge;Connect+Business+Knowledge+with+AI+Agents" alt="Animated project headline" />
 
-\<p align="center">   An open-source, domain-independent ontology and knowledge graph framework that transforms business data into structured, validated, queryable context for AI agents through the Model Context Protocol (MCP). \</p>
+**An open-source semantic foundation for AI-powered business systems.**
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python\&logoColor=white)" alt="Python 3.11+"/>   \<img src="[https://img.shields.io/badge/Knowledge_Graph-NetworkX-2E8B57](https://img.shields.io/badge/Knowledge_Graph-NetworkX-2E8B57)" alt="NetworkX"/>   \<img src="[https://img.shields.io/badge/Validation-Pydantic-E92063](https://img.shields.io/badge/Validation-Pydantic-E92063)" alt="Pydantic"/>   \<img src="[https://img.shields.io/badge/Protocol-MCP-8A2BE2](https://img.shields.io/badge/Protocol-MCP-8A2BE2)" alt="MCP"/>   \<img src="[https://img.shields.io/badge/Tests-52_Passing-success](https://img.shields.io/badge/Tests-52_Passing-success)" alt="Tests"/>   \<img src="[https://img.shields.io/badge/License-MIT-yellow](https://img.shields.io/badge/License-MIT-yellow)" alt="MIT License"/> \</p>
+Transform business data into structured, validated, queryable knowledge that AI agents can understand and use through the Model Context Protocol (MCP).
 
-\<p align="center">
-&#x20; \<em>Connecting Business Knowledge with AI Agents.\</em>
-\</p>
+<br/>
+
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![NetworkX](https://img.shields.io/badge/Graph-NetworkX-2E8B57?style=for-the-badge)](https://networkx.org/)
+[![Pydantic](https://img.shields.io/badge/Validation-Pydantic-E92063?style=for-the-badge)](https://docs.pydantic.dev/)
+[![MCP](https://img.shields.io/badge/Protocol-MCP-8A2BE2?style=for-the-badge)](https://modelcontextprotocol.io/)
+
+[![Tests](https://img.shields.io/badge/Tests-52_Passing-success?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/Chaman4211/business-ontology-layer?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer/stargazers)
+[![GitHub Issues](https://img.shields.io/github/issues/Chaman4211/business-ontology-layer?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer/issues)
+
+<br/>
+
+**Define. Validate. Connect. Query.**
+
+</div>
 
 ---
 
 ## Overview
 
-Traditional databases store business information in tables, records, and fields. However, AI agents need more than raw data to understand business operations.
+AI agents can process large amounts of business data, but understanding the meaning behind that data is a different challenge.
 
-They need to understand:
+A customer, an order, a payment, and a product are not just independent records. They represent business concepts connected through relationships, rules, and constraints.
 
-- What business entities represent.
-- Which properties describe those entities.
-- How different business entities relate to each other.
-- Which relationships are valid.
-- How to retrieve meaningful business context.
-- How information connects across an organization.
+**Business Ontology Layer** provides a reusable foundation for representing those concepts and relationships in a structured knowledge graph.
 
-**Business Ontology Layer** addresses this challenge by providing a reusable semantic layer between business data and AI agents.
+It brings together:
 
-It allows developers to define business ontologies, validate entity structures, construct knowledge graphs, perform semantic queries, and expose business knowledge through MCP.
+- **Ontology definitions** — Describe business entities, properties, and relationships.
+- **Schema validation** — Validate business structures and data using Pydantic.
+- **Knowledge graphs** — Represent business entities and relationships using NetworkX.
+- **Data loading** — Load ontology definitions and business instances from YAML.
+- **Semantic querying** — Search entities, discover paths, traverse relationships, and build business context.
+- **MCP integration** — Expose structured business knowledge to AI agents through read-only MCP tools.
 
-The framework is designed to be **domain-independent**. Developers can define their own business domains without modifying the core engine.
+The framework is domain-independent. The included e-commerce example demonstrates one possible domain, but the same architecture can be used for other business environments.
 
 ## Why Business Ontology Layer?
 
-AI agents frequently interact with unstructured information, APIs, databases, and isolated business records.
+Traditional business data systems often expose records through tables, APIs, or documents. AI agents need more than raw records: they need structured context about what those records represent and how they relate.
 
-Without a semantic layer, agents may struggle to understand how business concepts connect.
+| Traditional data access | Business Ontology Layer |
+|---|---|
+| Isolated records | Connected business entities |
+| Implicit relationships | Explicit relationships |
+| Inconsistent structures | Validated ontology schemas |
+| Application-specific queries | Reusable semantic queries |
+| Raw data returned to agents | Structured business context |
+| Custom integration per domain | Domain-independent architecture |
 
-Business Ontology Layer provides a structured foundation that helps agents move from individual records to connected business context.
-
-| Without a semantic layer            | With Business Ontology Layer      |
-| ----------------------------------- | --------------------------------- |
-| Raw business records                | Structured business entities      |
-| Implicit relationships              | Explicit relationship definitions |
-| Inconsistent data structures        | Validated ontology schemas        |
-| Isolated database records           | Connected knowledge graph         |
-| Limited contextual understanding    | Semantic search and traversal     |
-| Custom integrations for each domain | Reusable MCP interface            |
+The goal is to provide a semantic layer between business data and AI agents.
 
 ## Key Features
 
 ### 1. Domain-Independent Ontologies
 
-Define entities, properties, relationships, and cardinality using YAML ontology definitions.
+Define business domains using YAML ontology files rather than hardcoding domain-specific entities into the framework.
+
+An ontology describes:
+
+- Entity types
+- Entity properties
+- Property data types
+- Required and optional fields
+- Enumerated values
+- Relationship definitions
+- Relationship cardinality
 
 ### 2. Schema Validation
 
-Use Pydantic models to validate ontology definitions, property types, required fields, entity references, and relationship structures.
+Pydantic validates ontology definitions and business structures.
+
+The framework checks:
+
+- Valid entity definitions
+- Supported property types
+- Required properties
+- Property values and types
+- Unknown properties
+- Relationship endpoints
+- Relationship definitions
+- Identifier constraints
 
 ### 3. Business Knowledge Graph
 
-Build a directed, multi-edge knowledge graph using NetworkX.
+The graph engine uses NetworkX `MultiDiGraph` to represent business instances and their relationships.
 
-The graph supports business instances, relationships, neighbor discovery, and graph traversal.
+Capabilities include:
+
+- Add business instances
+- Retrieve individual instances
+- List instances by entity type
+- Create validated relationships
+- Enforce relationship cardinality
+- Discover connected neighbors
+- Preserve ontology metadata
 
 ### 4. Generic Business Data Loader
 
-Load ontology definitions and business instances from separate YAML files.
+Load ontology definitions and business data from YAML files.
 
-The loader is not tied to e-commerce or any predefined business domain.
+The loader is not tied to the e-commerce example. It accepts different valid ontology and data definitions.
 
 ### 5. Semantic Query Engine
 
-Search business instances, discover paths, traverse relationships, and retrieve structured business context.
+The semantic query engine provides reusable operations for exploring business knowledge:
+
+| Operation | Purpose |
+|---|---|
+| `search_instances` | Search business instances by properties |
+| `find_path` | Find paths between graph instances |
+| `traverse` | Explore connected graph nodes |
+| `get_business_context` | Build a structured context package around an instance |
 
 ### 6. MCP Integration
 
-Expose ontology and knowledge graph capabilities through eight MCP tools, allowing compatible AI agents to explore business information.
+The framework exposes business knowledge through the Model Context Protocol.
+
+An MCP-compatible AI application can discover and invoke tools to retrieve ontology information, inspect entities, search instances, explore relationships, and obtain business context.
 
 ### 7. Modular Architecture
 
-Keep ontology validation, graph construction, semantic querying, and agent integration separated into reusable components.
+The project separates ontology definitions, graph operations, semantic queries, data loading, MCP integration, and extension points into independent packages.
+
+This makes the framework easier to extend without coupling the core implementation to one business domain.
 
 ---
 
 ## Architecture
 
-The framework follows a modular pipeline:
+<div align="center">
 
-```text
-                 BUSINESS DATA
-                       |
-                       v
-              ONTOLOGY DEFINITIONS
-                     YAML
-                       |
-                       v
-                ONTOLOGY LOADER
-                       |
-                       v
-               PYDANTIC VALIDATION
-                       |
-                       v
-              BUSINESS GRAPH ENGINE
-                    NetworkX
-                       |
-                       v
-              SEMANTIC QUERY ENGINE
-                       |
-                       v
-                  MCP SERVER
-                       |
-                       v
-                  MCP CLIENT
-                       |
-                       v
-                   AI AGENTS
+```mermaid
+flowchart TB
+    A["Business Data<br/>YAML / Structured Records"]
+    B["Ontology Definitions<br/>Entities · Properties · Relationships"]
+    C["Ontology Loader<br/>Pydantic Validation"]
+    D["Business Graph<br/>NetworkX MultiDiGraph"]
+    E["Semantic Query Engine"]
+    F["MCP Server<br/>FastMCP"]
+    G["AI Agents and MCP Clients"]
+
+    A --> D
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
 ```
+
+</div>
 
 ### Architecture Components
 
-| Component       | Responsibility                                  |
-| --------------- | ----------------------------------------------- |
-| Ontology Models | Define entities, properties, and relationships  |
-| Ontology Loader | Load and validate YAML ontology definitions     |
-| Graph Engine    | Construct and manage business knowledge graphs  |
-| Graph Loader    | Load business instances and relationships       |
-| Semantic Layer  | Search, traverse, and retrieve business context |
-| MCP Server      | Expose framework functionality through MCP      |
-| API Layer       | Planned HTTP-based access through FastAPI       |
+| Component | Responsibility |
+|---|---|
+| Ontology | Defines business entities, properties, and relationships |
+| Loader | Reads and validates YAML definitions and data |
+| Graph | Stores business instances and connections |
+| Semantic | Provides search, traversal, path discovery, and context |
+| MCP | Exposes semantic operations as MCP tools |
+| Adapters | Reserved extension point for external data integrations |
+| API | Reserved extension point for HTTP API integration |
 
-## Technology Stack
+### Technology Stack
 
-| Technology     | Purpose                        |
-| -------------- | ------------------------------ |
-| Python 3.11+   | Core development language      |
-| Pydantic       | Ontology models and validation |
-| PyYAML         | YAML parsing                   |
-| NetworkX       | Knowledge graph representation |
-| MCP Python SDK | AI agent interoperability      |
-| FastAPI        | Planned HTTP API               |
-| Pytest         | Automated testing              |
-| Pytest-Cov     | Test coverage                  |
-| Ruff           | Linting and formatting         |
+| Technology | Usage |
+|---|---|
+| Python 3.11+ | Core implementation |
+| Pydantic | Schema and data validation |
+| PyYAML | YAML parsing |
+| NetworkX | Business knowledge graph |
+| MCP SDK | AI-agent tool integration |
+| FastAPI | Optional API extension |
+| Pytest | Automated testing |
+| Ruff | Linting and formatting |
 
 ---
 
@@ -151,15 +194,19 @@ The framework follows a modular pipeline:
 ```text
 business-ontology-layer/
 │
+├── examples/
+│   └── ecommerce/
+│       ├── ontology.yaml
+│       └── instances.yaml
+│
 ├── src/
 │   └── business_ontology/
+│       ├── __init__.py
 │       │
 │       ├── ontology/
 │       │   ├── __init__.py
 │       │   ├── models.py
 │       │   └── loader.py
-│       │
-│       ├── adapters/
 │       │
 │       ├── graph/
 │       │   ├── __init__.py
@@ -175,12 +222,11 @@ business-ontology-layer/
 │       │   ├── server.py
 │       │   └── cli.py
 │       │
+│       ├── adapters/
+│       │   └── __init__.py
+│       │
 │       └── api/
-│
-├── examples/
-│   └── ecommerce/
-│       ├── ontology.yaml
-│       └── instances.yaml
+│           └── __init__.py
 │
 ├── tests/
 │   ├── test_ontology.py
@@ -190,15 +236,11 @@ business-ontology-layer/
 │   ├── test_mcp.py
 │   └── test_cli.py
 │
-├── docs/
-│
-├── pyproject.toml
-├── README.md
+├── .gitignore
 ├── LICENSE
-└── .gitignore
+├── README.md
+└── pyproject.toml
 ```
-
-*The e-commerce example is demonstration data. The framework itself is not restricted to e-commerce.*
 
 ---
 
@@ -206,11 +248,11 @@ business-ontology-layer/
 
 ### Prerequisites
 
-- Python 3.11 or later
+- Python 3.11 or newer
 - Git
 - pip
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Chaman4211/business-ontology-layer.git
@@ -218,94 +260,114 @@ git clone https://github.com/Chaman4211/business-ontology-layer.git
 cd business-ontology-layer
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create a virtual environment
+
+Linux / macOS:
 
 ```bash
-python3.11 -m venv .venv
+python3 -m venv .venv
+
+source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+Windows PowerShell:
+
+```powershell
+py -3.11 -m venv .venv
+
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+Install the framework in editable mode:
 
 ```bash
-.venv/bin/python -m pip install -e ".[dev,api]"
+python -m pip install -e .
 ```
 
-This installs the framework in editable mode together with development and API dependencies.
+Install development dependencies:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+Install optional API dependencies:
+
+```bash
+python -m pip install -e ".[api]"
+```
+
+Install both optional groups:
+
+```bash
+python -m pip install -e ".[dev,api]"
+```
 
 ---
 
 ## Example: E-commerce Domain
 
-The project includes an e-commerce ontology to demonstrate how the framework works.
+The repository includes a small e-commerce example to demonstrate how a business domain can be represented.
 
-It defines four business entities:
+### Business entities
 
-| Entity   | Description                                      |
-| -------- | ------------------------------------------------ |
-| Customer | A person who purchases products                  |
-| Order    | A purchase transaction created by a customer     |
-| Product  | An item available for purchase                   |
-| Payment  | A financial transaction associated with an order |
+| Entity | Description |
+|---|---|
+| Customer | Represents a business customer |
+| Order | Represents a customer order |
+| Product | Represents a product |
+| Payment | Represents a payment associated with an order |
 
-### Business Relationships
+### Business relationships
 
-```text
-             CUSTOMER
-                 |
-               places
-                 |
-                 v
-               ORDER
-              /     \
-         contains   has_payment
-            /           \
-           v             v
-        PRODUCT        PAYMENT
+```mermaid
+flowchart LR
+    C["Customer"]
+    O["Order"]
+    P["Product"]
+    PAY["Payment"]
+
+    C -->|"places"| O
+    O -->|"contains"| P
+    O -->|"has_payment"| PAY
 ```
 
-These relationships provide the semantic foundation for constructing a connected business knowledge graph.
+The example ontology and business instances are defined separately:
 
-### Load an Ontology
+```text
+examples/ecommerce/
+├── ontology.yaml
+└── instances.yaml
+```
+
+This separation allows the framework to load different business domains without changing its core graph implementation.
+
+### Load an ontology
 
 ```python
 from business_ontology.ontology import load_ontology
 
 ontology = load_ontology("examples/ecommerce/ontology.yaml")
 
-print("Ontology:", ontology.name)
-print("Entities:", list(ontology.entities))
-print("Relationships:", len(ontology.relationships))
+print(ontology.entities.keys())
 ```
 
-### Load a Business Graph
-
-The generic loader accepts an ontology file and a separate business data file.
+### Load a business graph
 
 ```python
-from business_ontology.graph.loader import load_business_graph
+from business_ontology.graph import load_business_graph
 
 graph = load_business_graph(
-    "examples/ecommerce/ontology.yaml",
-    "examples/ecommerce/instances.yaml",
+    ontology_path="examples/ecommerce/ontology.yaml",
+    data_path="examples/ecommerce/instances.yaml",
 )
-
-print("Business instances:", len(graph.list_instances()))
-
-customer = graph.get_instance("Customer:C001")
-
-print(customer)
 ```
 
-### Query Business Context
+### Query business context
 
 ```python
-from business_ontology.graph.loader import load_business_graph
-from business_ontology.semantic.query import SemanticQueryEngine
-
-graph = load_business_graph(
-    "examples/ecommerce/ontology.yaml",
-    "examples/ecommerce/instances.yaml",
-)
+from business_ontology.semantic import SemanticQueryEngine
 
 query_engine = SemanticQueryEngine(graph)
 
@@ -314,138 +376,149 @@ context = query_engine.get_business_context("Customer:C001")
 print(context)
 ```
 
+These examples use the included e-commerce data. Replace the ontology and instance files with your own valid business definitions and data to work with another domain.
+
 ---
 
 ## Model Context Protocol Integration
 
-Business Ontology Layer exposes its ontology and semantic query capabilities through an MCP server.
+The MCP server exposes the semantic query engine through read-only tools.
 
-MCP-compatible clients can discover available tools and interact with business knowledge through a standardized interface.
+### Run the MCP server
 
-### Run the MCP Server
-
-The project provides an executable command:
+The project provides a command-line entry point:
 
 ```bash
-.venv/bin/business-ontology-mcp \
-  --ontology examples/ecommerce/ontology.yaml \
-  --data examples/ecommerce/instances.yaml
+business-ontology-mcp \
+    --ontology examples/ecommerce/ontology.yaml \
+    --data examples/ecommerce/instances.yaml \
+    --transport stdio
 ```
 
-The default transport is `stdio`.
+### Supported transports
 
-### Supported Transports
+The CLI accepts the following transport options:
 
-| Transport         | Description                         |
-| ----------------- | ----------------------------------- |
-| `stdio`           | Standard input/output communication |
-| `sse`             | Server-Sent Events                  |
-| `streamable-http` | Streamable HTTP communication       |
+| Transport | Purpose |
+|---|---|
+| `stdio` | Local MCP client integration |
+| `sse` | Server-Sent Events transport |
+| `streamable-http` | HTTP-based MCP transport |
 
-To select another transport:
+The real end-to-end integration test currently verifies the stdio transport.
 
-```bash
-.venv/bin/business-ontology-mcp \
-  --ontology examples/ecommerce/ontology.yaml \
-  --data examples/ecommerce/instances.yaml \
-  --transport streamable-http
-```
+### Available MCP tools
 
-### Available MCP Tools
+The server currently registers eight read-only tools:
 
-The MCP server currently exposes eight read-only tools.
+| Tool | Description |
+|---|---|
+| `get_ontology` | Retrieve ontology information |
+| `list_entities` | List available entity definitions |
+| `list_relationships` | List defined business relationships |
+| `get_instance` | Retrieve a business instance |
+| `search_instances` | Search business instances |
+| `find_path` | Discover a path between graph instances |
+| `traverse_graph` | Explore connected graph instances |
+| `get_business_context` | Build structured context around an instance |
 
-| Tool                   | Description                                          |
-| ---------------------- | ---------------------------------------------------- |
-| `get_ontology`         | Retrieve the loaded ontology definition              |
-| `list_entities`        | List available business entity definitions           |
-| `list_relationships`   | List defined business relationships                  |
-| `get_instance`         | Retrieve a business entity instance                  |
-| `search_instances`     | Search business instances using properties           |
-| `find_path`            | Discover paths between graph instances               |
-| `traverse_graph`       | Traverse connected business entities                 |
-| `get_business_context` | Build structured business context around an instance |
+### MCP client configuration
 
-### MCP Client Configuration
+For an MCP client that supports local stdio servers, configure the command and arguments using the client's MCP configuration format.
 
-For an MCP client that supports standard `stdio` server configuration, the following is an example configuration:
+Example command and arguments:
 
 ```json
 {
-  "mcpServers": {
-    "business-ontology-layer": {
-      "command": "/absolute/path/to/business-ontology-layer/.venv/bin/business-ontology-mcp",
-      "args": [
-        "--ontology",
-        "/absolute/path/to/business-ontology-layer/examples/ecommerce/ontology.yaml",
-        "--data",
-        "/absolute/path/to/business-ontology-layer/examples/ecommerce/instances.yaml"
-      ]
-    }
-  }
+  "command": "/absolute/path/to/business-ontology-layer/.venv/bin/business-ontology-mcp",
+  "args": [
+    "--ontology",
+    "/absolute/path/to/business-ontology-layer/examples/ecommerce/ontology.yaml",
+    "--data",
+    "/absolute/path/to/business-ontology-layer/examples/ecommerce/instances.yaml",
+    "--transport",
+    "stdio"
+  ]
 }
 ```
 
-Replace `/absolute/path/to/business-ontology-layer` with your actual project directory.
+Replace the example paths with the actual absolute paths on your machine.
 
 ---
 
 ## Use Your Own Business Domain
 
-The framework is not limited to the included e-commerce example.
+The framework is designed to work with different business domains.
 
-Developers can define their own ontology and corresponding business data files.
+To introduce a new domain:
 
-Potential applications include:
+1. Define your business entities.
+2. Specify properties and their data types.
+3. Define relationships between entities.
+4. Prepare business instances in the supported YAML data structure.
+5. Load the ontology and business graph.
+6. Use the semantic query engine.
+7. Expose the graph through the MCP server.
 
-| Domain          | Example Entities                  |
-| --------------- | --------------------------------- |
-| E-commerce      | Customer, Order, Product, Payment |
-| Healthcare      | Patient, Doctor, Appointment      |
-| Banking         | Customer, Account, Transaction    |
-| Supply Chain    | Supplier, Warehouse, Shipment     |
-| Human Resources | Employee, Department, Position    |
-| Education       | Student, Course, Instructor       |
+Possible application domains include:
 
-The core framework processes compatible ontology and data files without requiring domain-specific modifications.
+- E-commerce
+- Retail
+- Supply chain
+- Healthcare administration
+- Banking operations
+- Enterprise resource planning
+- Customer relationship management
+
+These are potential application areas, not prebuilt integrations.
 
 ---
 
 ## Testing and Code Quality
 
-The project includes automated tests covering ontology validation, graph construction, graph loading, semantic queries, MCP tools, and the command-line interface.
+The project uses Pytest for automated testing and Ruff for code quality.
 
-### Run the Complete Test Suite
-
-```bash
-.venv/bin/python -m pytest -v
-```
-
-### Run Tests with Coverage
+### Run the complete test suite
 
 ```bash
-.venv/bin/python -m pytest --cov=business_ontology --cov-report=term-missing
+python -m pytest -q
 ```
 
-### Run Ruff Linting
+### Run tests with coverage
 
 ```bash
-.venv/bin/ruff check .
+python -m pytest --cov=business_ontology --cov-report=term-missing
 ```
 
-### Check Code Formatting
+### Run Ruff linting
 
 ```bash
-.venv/bin/ruff format --check .
+ruff check .
 ```
 
-### Current Verification
+### Check code formatting
 
-- 52 automated tests passing
-- MCP `stdio` integration test successful
-- Eight MCP tools registered
-- Ruff lint checks passing
-- Ruff formatting checks passing
+```bash
+ruff format --check .
+```
+
+### Format the project
+
+```bash
+ruff format .
+```
+
+### Current verification
+
+The initial published implementation has passed:
+
+| Verification | Result |
+|---|---|
+| Automated tests | 52 passed |
+| Ruff linting | Passed |
+| Ruff formatting | Passed |
+| Git whitespace check | Passed |
+| MCP stdio integration | Passed |
 
 ---
 
@@ -453,99 +526,109 @@ The project includes automated tests covering ontology validation, graph constru
 
 ### Implemented
 
-- [x] Initial repository structure
-- [x] Python package configuration
 - [x] Pydantic ontology models
-- [x] Entity and property definitions
-- [x] Relationship definitions and cardinality
 - [x] YAML ontology loader
-- [x] Ontology validation rules
-- [x] E-commerce ontology example
+- [x] Ontology definition validation
 - [x] NetworkX business knowledge graph
-- [x] Business entity instance management
-- [x] Relationship validation
-- [x] Graph traversal and neighbor queries
-- [x] Generic YAML business graph loader
-- [x] Semantic query engine
-- [x] Instance search and path discovery
-- [x] Business context retrieval
-- [x] MCP server implementation
-- [x] Eight MCP tools
-- [x] Generic MCP command-line launcher
-- [x] MCP `stdio` integration test
-- [x] Automated tests and Ruff checks
+- [x] Business instance validation
+- [x] Relationship validation and cardinality
+- [x] Generic YAML business data loader
+- [x] Semantic instance search
+- [x] Graph path discovery
+- [x] Graph traversal
+- [x] Business context generation
+- [x] FastMCP server
+- [x] Eight read-only MCP tools
+- [x] MCP command-line interface
+- [x] Stdio integration test
+- [x] E-commerce example
+- [x] Automated test suite
 
 ### Planned
 
-- [ ] Extended ontology adapter architecture
-- [ ] FastAPI integration
-- [ ] Additional business domain examples
+- [ ] Common business data adapter interface
+- [ ] YAML and JSON adapter implementations
+- [ ] Relational database adapter
+- [ ] External API data integration
+- [ ] Ontology-to-source field mapping
+- [ ] Expanded API integration
+- [ ] More example business domains
 - [ ] Advanced semantic query capabilities
-- [ ] Persistent graph storage
-- [ ] Expanded MCP client integration examples
-- [ ] More comprehensive documentation
-- [ ] Open-source release preparation
+- [ ] Improved documentation and integration guides
 
 ---
 
 ## Design Principles
 
-**Domain Independence**
+**Domain independence**
 
-The core framework should support multiple business domains without requiring domain-specific changes.
+The core framework should not depend on a specific industry or business application.
 
-**Semantic Clarity**
+**Validation first**
 
-Business concepts, properties, and relationships should have explicit and meaningful definitions.
-
-**Validation First**
-
-Business entities and relationships should be validated before being added to the knowledge graph.
+Business structures and relationships should be validated before they become part of the knowledge graph.
 
 **Modularity**
 
-Ontology processing, graph construction, semantic querying, and MCP integration should remain independent components.
+Ontology, graph, semantic, adapter, API, and MCP components should remain independently maintainable.
 
-**Agent Interoperability**
+**Reusable semantics**
 
-Business knowledge should be accessible through standardized interfaces that MCP-compatible AI agents can consume.
+Business concepts and relationships should be accessible through a consistent semantic interface.
 
-**Open Source**
+**AI-agent interoperability**
 
-The project aims to provide an extensible foundation that developers can adapt to their own business requirements.
+Business context should be exposed through standard interfaces such as MCP.
 
 ---
 
 ## Reference Projects
 
-This project takes architectural inspiration from:
+The project takes inspiration from the broader ecosystem of business ontologies, knowledge graphs, and agent interoperability.
 
-- [ModernRelay/omnigraph](https://github.com/ModernRelay/omnigraph)
-- [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology)
+- [ModernRelay](https://github.com/modernrelay/modernrelay)
+- [NVIDIA Auto Ontology](https://github.com/NVIDIA/)
 
-These projects provide inspiration for ontology representation, knowledge graph construction, and AI agent integration.
+These projects are references and sources of architectural inspiration. Business Ontology Layer is an independent implementation.
 
 ---
 
 ## Roadmap
 
-1. Complete the ontology schema and adapter architecture.
-2. Expand knowledge graph capabilities.
-3. Improve semantic query functionality.
-4. Extend MCP integration and client compatibility.
-5. Add additional business domains.
-6. Explore persistent graph storage.
-7. Improve documentation and prepare for an open-source release.
+<div align="center">
+
+```mermaid
+flowchart LR
+    A["Ontology<br/>Foundation"]
+    B["Knowledge<br/>Graph"]
+    C["Semantic<br/>Query Engine"]
+    D["MCP<br/>Integration"]
+    E["Data<br/>Adapters"]
+    F["Production<br/>Integrations"]
+
+    A --> B --> C --> D --> E --> F
+```
+
+</div>
+
+The long-term direction is to provide a reusable semantic business layer that can connect heterogeneous business data sources with AI agents.
 
 ---
 
 ## Contributing
 
-Contributions, suggestions, bug reports, and discussions are welcome.
+Contributions, ideas, bug reports, and feature requests are welcome.
 
-If you are interested in semantic business data, knowledge graphs, ontology engineering, or AI agent infrastructure, contributions are encouraged.
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Add or update tests.
+5. Run the test suite and Ruff checks.
+6. Open a pull request with a clear description.
 
-The goal is to build a reusable and extensible open-source foundation for business ontologies and agent-accessible knowledge graphs.
+For major changes, open an issue first to discuss the proposed design.
+
+[Report a bug](https://github.com/Chaman4211/business-ontology-layer/issues) · [Request a feature](https://github.com/Chaman4211/business-ontology-layer/issues)
 
 ---
 
@@ -553,8 +636,18 @@ The goal is to build a reusable and extensible open-source foundation for busine
 
 This project is licensed under the [MIT License](LICENSE).
 
-\<p align="center">
-&#x20; \<strong>Business Ontology Layer\</strong>
-&#x20; \<br/>
-&#x20; \<em>Connecting Business Knowledge with AI Agents.\</em>
-\</p>
+You are free to use, modify, and distribute the software under the terms of that license.
+
+---
+
+<div align="center">
+
+### Give your AI agents business context, not just business data.
+
+**Business Ontology Layer**
+
+[GitHub Repository](https://github.com/Chaman4211/business-ontology-layer) · [Issues](https://github.com/Chaman4211/business-ontology-layer/issues) · [Contributions](https://github.com/Chaman4211/business-ontology-layer/pulls)
+
+<sub>Built with Python, NetworkX, Pydantic, and MCP.</sub>
+
+</div>
