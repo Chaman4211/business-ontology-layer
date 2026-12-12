@@ -25,6 +25,7 @@ dependencies = [
 
 [project.scripts]
 business-ontology-mcp = "business_ontology.mcp.cli:main"
+business-ontology-api = "business_ontology.api.cli:main"
 
 [project.optional-dependencies]
 postgres = [
@@ -38,6 +39,7 @@ dev = [
     "pytest>=8,<10",
     "pytest-cov>=5,<8",
     "ruff>=0.6,<1",
+    "httpx2>=2,<3",
 ]
 
 [tool.setuptools.packages.find]
@@ -49,6 +51,7 @@ pythonpath = ["src"]
 addopts = "-ra"
 
 [tool.ruff]
+extend-exclude = ["README.md"]
 line-length = 88
 target-version = "py311"
 src = ["src", "tests"]

@@ -700,6 +700,48 @@ Replace the example paths with the actual absolute paths on your machine.
 
 ---
 
+## REST API Integration
+
+The Business Ontology Layer provides a read-only FastAPI REST API for ontology definitions, entities, relationships, instances, semantic search, graph traversal, and business context.
+
+### Install and run
+
+```bash
+pip install -e ".[api]"
+business-ontology-api --ontology examples/ecommerce/ontology.yaml --data examples/ecommerce/instances.yaml --host 127.0.0.1 --port 8000
+```
+
+API base URL: `http://127.0.0.1:8000`
+
+- Interactive documentation: `/docs`
+- OpenAPI specification: `/openapi.json`
+- Health check: `/health`
+
+### Available endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | API health |
+| GET | `/api/v1/ontology` | Retrieve ontology |
+| GET | `/api/v1/entities` | List entities |
+| GET | `/api/v1/relationships` | List relationships |
+| GET | `/api/v1/instances` | List instances |
+| GET | `/api/v1/instances/{instance_id}` | Retrieve an instance |
+| POST | `/api/v1/instances/search` | Search instances |
+| GET | `/api/v1/paths` | Find relationship paths |
+| GET | `/api/v1/instances/{instance_id}/traverse` | Traverse graph |
+| GET | `/api/v1/instances/{instance_id}/context` | Retrieve business context |
+
+### Example requests
+
+```bash
+curl http://127.0.0.1:8000/health
+curl http://127.0.0.1:8000/api/v1/entities
+curl http://127.0.0.1:8000/api/v1/instances
+```
+
+The API is currently read-only. All business data is validated through the ontology and graph layer before being exposed.
+
 ## Use Your Own Business Domain
 
 The framework is designed to work with different business domains.
