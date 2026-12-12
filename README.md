@@ -15,7 +15,7 @@ Transform business data into structured, validated, queryable knowledge that AI 
 [![Pydantic](https://img.shields.io/badge/Validation-Pydantic-E92063?style=for-the-badge)](https://docs.pydantic.dev/)
 [![MCP](https://img.shields.io/badge/Protocol-MCP-8A2BE2?style=for-the-badge)](https://modelcontextprotocol.io/)
 
-[![Tests](https://img.shields.io/badge/Tests-76_Passing-success?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer)
+[![Tests](https://img.shields.io/badge/Tests-102_Passing-success?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/Chaman4211/business-ontology-layer?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer/stargazers)
 [![GitHub Issues](https://img.shields.io/github/issues/Chaman4211/business-ontology-layer?style=flat-square)](https://github.com/Chaman4211/business-ontology-layer/issues)
@@ -185,7 +185,7 @@ flowchart TB
 | Semantic | Provides search, traversal, path discovery, and context |
 | Adapters | Load and normalize data from YAML, JSON, CSV, and PostgreSQL |
 | MCP | Exposes semantic operations as MCP tools |
-| API | Reserved extension point for HTTP API integration |
+| API | FastAPI REST endpoints for ontology, instances, search, traversal, and context |
 
 ### Technology Stack
 
@@ -245,12 +245,13 @@ business-ontology-layer/
 │       │   └── cli.py
 │       │
 │       └── api/
-│           └── __init__.py
+│           ├── __init__.py
+│           ├── app.py
+│           └── cli.py
 │
 ├── tests/
 │   ├── test_ontology.py
 │   ├── test_graph.py
-│   ├── test_graph_loader.py
 │   ├── test_graph_loader.py
 │   ├── test_semantic.py
 │   ├── test_mcp.py
@@ -258,7 +259,9 @@ business-ontology-layer/
 │   ├── test_adapters.py
 │   ├── test_file_adapters.py
 │   ├── test_postgres_adapter.py
-│   └── test_adapter_integration.py
+│   ├── test_adapter_integration.py
+│   ├── test_api.py
+│   └── test_api_cli.py
 │
 ├── .gitignore
 ├── LICENSE
@@ -811,7 +814,7 @@ The current implementation has passed:
 
 | Verification | Result |
 |---|---|
-| Automated tests | 76 passed |
+| Automated tests | 102 passed |
 | Ruff linting | Passed |
 | Ruff formatting | Passed |
 | Git whitespace check | Passed |
@@ -846,6 +849,9 @@ The current implementation has passed:
 - [x] Eight read-only MCP tools
 - [x] MCP command-line interface
 - [x] Stdio integration test
+- [x] FastAPI REST API
+- [x] REST API command-line interface
+- [x] REST API endpoint and CLI tests
 - [x] E-commerce example
 - [x] Automated test suite
 
@@ -854,7 +860,6 @@ The current implementation has passed:
 - [ ] Live PostgreSQL integration testing
 - [ ] External API data integration
 - [ ] Ontology-to-source field mapping improvements
-- [ ] Expanded API integration
 - [ ] More example business domains
 - [ ] Advanced semantic query capabilities
 - [ ] Additional database adapters
